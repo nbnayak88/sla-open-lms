@@ -27,6 +27,10 @@ jobs:
           cp learning-os/index.html learning-os/AI_Native_Learning_Operating_System_PRD.md _site/learning-os/
           printf '<meta http-equiv="refresh" content="0;url=learning-os/"><a href="learning-os/">Open LearningOS</a>' > _site/index.html
       - uses: actions/configure-pages@v5
+      - name: Apply and validate SLA sticky certification CTA v2
+        run: |
+          python3 tools/sla-cta/inject.py _site
+          python3 tools/sla-cta/inject.py _site --check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
