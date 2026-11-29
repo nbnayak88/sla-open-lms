@@ -26,7 +26,7 @@ dialog{color-scheme:only light;background:var(--white);color:var(--ink);border:1
 <main>
 <section class="hero" aria-labelledby="page-title"><div><small>SuccessLabs Academy · WOW Program</small><h1 id="page-title">World of Work</h1><p>Who keeps the lights on, gets food to the shop and makes your favourite games? Explore 11 worlds and try a real-world mission in each.</p><a class="button" href="#explore">Explore the worlds ↓</a></div><div class="hero-art" aria-hidden="true"><span>⚡</span><span>🧱</span><span>🚆</span><span>👟</span><span>🧺</span><span>🩺</span><span>🪙</span><span>💻</span><span>📡</span><span>🚰</span><span>🏘️</span></div></section>
 <section id="explore" class="catalogue" aria-labelledby="explore-heading">
-<div class="section-head"><div><h2 id="explore-heading">Choose your track</h2><p>Pick a track and a world. Little Explorers can now take 11 guided tours.</p></div><strong id="passport" class="passport" aria-live="polite"></strong></div>
+<div class="section-head"><div><h2 id="explore-heading">Choose your track</h2><p>Pick a track and a world. Little Explorers and Curious Learners each have 11 guided tours.</p></div><strong id="passport" class="passport" aria-live="polite"></strong></div>
 <div class="tracks" id="tracks" role="group" aria-label="Learning track"></div>
 <div class="search"><input type="search" id="search" aria-label="Find a world or job" placeholder="Find a world or job"><span class="hint" id="results" aria-live="polite"></span></div>
 <div class="dashboard"><nav id="sector-nav" aria-label="Jump to a sector"></nav><div class="worlds" id="worlds"></div></div>
@@ -89,10 +89,10 @@ function render() {
    const card = element('article','','card');
    const badge = element('span',icon,'icon');
    badge.setAttribute('aria-hidden','true');
-   const open = element('button',stamps.has(stampKey(id)) ? '✓ Revisit world' : (track === 0 ? 'Start tour →' : 'Open world →'),'button secondary');
+   const open = element('button',stamps.has(stampKey(id)) ? '✓ Revisit world' : (track < 2 ? 'Start tour →' : 'Open world →'),'button secondary');
    open.setAttribute('aria-label',(stamps.has(stampKey(id)) ? 'Revisit ' : 'Open ') + name);
-   if (track === 0) {
-     open.addEventListener('click', () => { window.location.href = 'nep-a/' + id + '/'; });
+   if (track < 2) {
+     open.addEventListener('click', () => { window.location.href = (track === 0 ? 'nep-a/' : 'nep-b/') + id + '/'; });
    } else {
      open.addEventListener('click', () => openWorld(world, open));
    }
