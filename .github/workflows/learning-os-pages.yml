@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'learning-os/**'
+      - 'world-of-work/**'
       - '.github/workflows/learning-os-pages.yml'
   workflow_dispatch:
 permissions:
@@ -23,7 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare site
         run: |
-          mkdir -p _site/learning-os
+          mkdir -p _site/learning-os _site/world-of-work
+          cp world-of-work/index.html _site/world-of-work/
           cp learning-os/index.html learning-os/AI_Native_Learning_Operating_System_PRD.md _site/learning-os/
           printf '<meta http-equiv="refresh" content="0;url=learning-os/"><a href="learning-os/">Open LearningOS</a>' > _site/index.html
       - uses: actions/configure-pages@v5
