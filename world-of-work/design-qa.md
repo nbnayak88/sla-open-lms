@@ -5,3 +5,7 @@ The scripted interaction checks covered 66 stops across 11 separate pages, all a
 ## NEP B
 
 Scripted checks covered all 66 stops across the 11 tours, including accepting a correct sequence, rejecting out-of-order steps, both quiz options, all final choices, chapter jumps, previous/next, restart and awarding a track-specific stamp alongside existing stamps.
+
+## NEP C, NEP D and I AM SAP
+
+Scripted checks verified 33 tours and 198 stops, all choice responses, conditional SAP links, completion gating, independent stamps, previous/next, direct navigation, restart and 55 dashboard route mappings. Career scenarios are illustrative and use no learner submissions.
