@@ -81,6 +81,7 @@
   get('finish').textContent = '★ Stamp earned';
   status.textContent = 'Your stamp is ready. Return to the dashboard to choose another sector.';
   status.focus();
+  document.dispatchEvent(new Event('wow:stamp-earned'));
  };
  show(0);
  let frame = 0;

@@ -20,6 +20,7 @@ dialog{color-scheme:only light;background:var(--white);color:var(--ink);border:1
 .card{scroll-margin-top:calc(110px + var(--sla-top,0px))}
 @media(max-width:740px){.dashboard{display:block}#sector-nav{display:none}}
 </style>
+<script src="rewards.js" defer></script>
 </head>
 <body>
 <header><div class="mast"><strong>World of Work</strong><q>Every job helps someone.</q><div class="brand"><img src="https://raw.githubusercontent.com/nbnayak88/sla-branding/main/assets/logos/sla-logo-aspirational.png" alt="SuccessLabs Academy">Architecting experiences for a better world.</div></div><div class="track" aria-hidden="true"><span id="reading"></span></div></header>
@@ -27,6 +28,7 @@ dialog{color-scheme:only light;background:var(--white);color:var(--ink);border:1
 <section class="hero" aria-labelledby="page-title"><div><small>SuccessLabs Academy · WOW Program</small><h1 id="page-title">World of Work</h1><p>Who keeps the lights on, gets food to the shop and makes your favourite games? Explore 11 worlds and try a real-world mission in each.</p><a class="button" href="#explore">Explore the worlds ↓</a></div><div class="hero-art" aria-hidden="true"><span>⚡</span><span>🧱</span><span>🚆</span><span>👟</span><span>🧺</span><span>🩺</span><span>🪙</span><span>💻</span><span>📡</span><span>🚰</span><span>🏘️</span></div></section>
 <section id="explore" class="catalogue" aria-labelledby="explore-heading">
 <div class="section-head"><div><h2 id="explore-heading">Choose your track</h2><p>Pick an age track or explore the I AM SAP professional track. Each track covers all 11 sectors.</p></div><strong id="passport" class="passport" aria-live="polite"></strong></div>
+<div id="passport-rewards"></div>
 <div class="tracks" id="tracks" role="group" aria-label="Learning track"></div>
 <div class="search"><input type="search" id="search" aria-label="Find a world or job" placeholder="Find a world or job"><span class="hint" id="results" aria-live="polite"></span></div>
 <div class="dashboard"><nav id="sector-nav" aria-label="Jump to a sector"></nav><div class="worlds" id="worlds"></div></div>
@@ -65,7 +67,11 @@ function element(tag, text, klass) {
 function stampKey(id) { return tracks[track][1] + ':' + id; }
 function updatePassport() {
  const count = worlds.filter(([id]) => stamps.has(stampKey(id))).length;
- get('passport').textContent = 'Passport · ' + count + ' of ' + worlds.length + ' stamps';
+ const passport = get('passport');
+ passport.textContent = 'Passport · ' + count + ' of ' + worlds.length + ' stamps';
+ passport.dataset.rewardTrack = tracks[track][1];
+ passport.dataset.rewardCount = count;
+ passport.dataset.rewardTotal = worlds.length;
 }
 const trackButtons = tracks.map(([name, letter, age], i) => {
  const button = element('button',name);
@@ -97,6 +103,7 @@ function render() {
    card.id = 'sector-' + id;
    card.append(badge, element('h3',name), element('span',sector,'sector'),
      element('p',professional ? sapRoles[id] : track === 0 ? lessons[0][0] : description), open);
+   if (stamps.has(stampKey(id))) card.insertBefore(element('span','★ Passport stamp earned','wow-earned'),open);
    return card;
  }));
  get('sector-nav').replaceChildren(...cards.map(([id, icon, name]) => {

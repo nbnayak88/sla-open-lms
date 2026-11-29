@@ -129,6 +129,7 @@
    get('status').textContent = 'Pick how you’d like to help, or choose Keep exploring.';
   } else {
    saveStamp();
+  document.dispatchEvent(new Event('wow:stamp-earned'));
    get('finish').textContent = '★ Stamp earned';
    get('finish').disabled = true;
    get('status').textContent = 'You earned a Curious Learners stamp! Choose another world when you’re ready.';

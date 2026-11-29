@@ -90,6 +90,7 @@
    return;
   }
   saveStamp();
+  document.dispatchEvent(new Event('wow:stamp-earned'));
   get('finish').textContent = '★ Stamp earned';
   get('finish').disabled = true;
   get('status').textContent = 'You explored this world! Pick another world when you’re ready.';
